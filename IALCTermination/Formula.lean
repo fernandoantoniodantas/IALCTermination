@@ -41,3 +41,9 @@ def expandedFormulasAt
     (w : World) : Finset (Sign × Formula) :=
   (expanded.filter fun sf => sf.world = w).image
     (fun sf => (sf.sign, sf.formula))
+
+structure ExtendedType (Formula : Type u) where
+  truePart  : Finset Formula
+  falsePart : Finset Formula
+  expanded  : Finset (Sign × Formula)
+  deriving DecidableEq
